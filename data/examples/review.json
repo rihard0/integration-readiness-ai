@@ -1,0 +1,14 @@
+[
+  {
+    "area": "Cadence",
+    "quote": "Sync regularly.",
+    "reason": "No maximum delay is stated.",
+    "action": "What is the maximum delay in minutes?"
+  },
+  {
+    "area": "Approval",
+    "quote": "Approval pending.",
+    "reason": "No approver or acceptance test is specified.",
+    "action": "Who signs off and under what acceptance condition?"
+  }
+]

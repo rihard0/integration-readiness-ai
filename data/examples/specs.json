@@ -1,0 +1,50 @@
+[
+  {
+    "name": "ERP → factory",
+    "text": "ERP owns work orders. Map order_id to job.key. Sync regularly. Retry twice then notify support. Schema v2 only. Approval pending."
+  },
+  {
+    "name": "CAD → catalog",
+    "text": "Design team owns parts. Fields to map later. Hourly feed. Failed jobs go to operations. Version unknown. Product signs off after 10 valid parts."
+  },
+  {
+    "name": "Warehouse → store",
+    "text": "Send inventory when possible. All other terms pending."
+  },
+  {
+    "name": "Billing → ERP",
+    "text": "Finance owns invoices. Map cents to amount / 100. Daily at noon. Retry once then alert Finance. Version 3. CFO approves at zero discrepancy."
+  },
+  {
+    "name": "Order events",
+    "text": "Version 1. Map id to order. Hourly. Retry policy undecided."
+  },
+  {
+    "name": "CRM → support",
+    "text": "The owner is unknown. Every 10 minutes. Escalate failed writes to support. Map email to contact. Version 2. Lead approves after 5 valid syncs."
+  },
+  {
+    "name": "Plant → planning",
+    "text": "Operations owns shifts. Map shift to period. Daily. Version 3. Ops approves after a matching shift."
+  },
+  {
+    "name": "Parts import",
+    "text": "Owner TBD. Mapping TBD. Cadence TBD. Retry TBD. Version TBD. Approval TBD."
+  },
+  {
+    "name": "Shipment tracking",
+    "text": "Logistics owns status. Map parcel to shipment. Hourly. Retry 3 times then alert dispatch. Version 4. Approval criteria pending."
+  },
+  {
+    "name": "Site directory",
+    "text": "Map code to site. Every night. Escalate errors to IT. Only v2 is supported. IT signs off after a clean import."
+  },
+  {
+    "name": "Partner pricing",
+    "text": "Sales owns pricing. Map USD to price_usd. Hourly or daily, undecided. Version 2. Sales approves after reconciliation."
+  },
+  {
+    "name": "Asset registry",
+    "text": "Maintenance owns assets. Map serial to tag. Every 5 minutes. Retry then escalate to IT. Version 1. Manager approves after exact match."
+  }
+]

@@ -1,7 +1,10 @@
-import os, json, time
+import json
+import os
+import time
 from pathlib import Path
-from pydantic import BaseModel, Field
+
 from openai import OpenAI
+from pydantic import BaseModel, Field
 
 
 def read(path):

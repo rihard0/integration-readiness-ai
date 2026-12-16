@@ -1,7 +1,9 @@
-from src import engine as e
-from streamlit.testing.v1 import AppTest
-import pytest
 from types import SimpleNamespace
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from src import engine as e
 
 data = e.read("data/examples/specs.json")[0]["text"]
 
@@ -52,3 +54,20 @@ def test_app():
     assert not at.exception
 
 
+def test_live_contract(monkeypatch):
+    monkeypatch.setenv("INPUT_USD_PER_MILLION", "1")
+    monkeypatch.setenv("OUTPUT_USD_PER_MILLION", "2")
+    expected = e.Review(items=e.read("data/examples/review.json"))
+
+    def parse(**request):
+        assert request["text_format"] is e.Review
+        assert request["input"][1]["role"] == "user"
+        return SimpleNamespace(
+            output_parsed=expected,
+            usage=SimpleNamespace(input_tokens=100, output_tokens=50),
+        )
+
+    client = SimpleNamespace(responses=SimpleNamespace(parse=parse))
+    items, metrics = e.infer(data, client)
+    assert items == expected.items
+    assert metrics["estimated_usd"] == pytest.approx(0.0002)

@@ -1,5 +1,6 @@
-from src import engine as e
 import json
+
+from src import engine as e
 
 review = e.read("data/examples/review.json")
 cases = e.read("data/examples/specs.json")[:4]

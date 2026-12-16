@@ -1,4 +1,7 @@
-import argparse, json, time
+import argparse
+import json
+import time
+
 from src import engine as e
 
 parser = argparse.ArgumentParser()
